@@ -1,0 +1,9 @@
+{
+  "landlinesTable": "[RPA_Statistics].[dbo].[SpeedOptimization_Landlines]",
+  "runDateFormat": "yyyy-MM-dd",
+  "maxInputRows": 15000,
+  "inputSizeAlertTo": "mazen.ehababoali@vodafone.com.eg",
+  "smtpServer": "10.230.30.32",
+  "smtpPort": 25,
+  "mailFrom": "RPA.Robot@vodafone.com"
+}
