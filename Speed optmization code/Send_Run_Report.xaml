@@ -14,6 +14,11 @@
     <x:Property Name="templatePath" Type="InArgument(x:String)" />
     <x:Property Name="toAddress" Type="InArgument(x:String)" />
     <x:Property Name="itemsPerHour" Type="InArgument(x:String)" />
+    <x:Property Name="newSuccessCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="newFailedCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="newTotalCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="newSuccessPct" Type="InArgument(x:Double)" />
+    <x:Property Name="newFailedPct" Type="InArgument(x:Double)" />
   </x:Members>
   <sap:VirtualizedContainerService.HintSize>916,936</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
@@ -102,7 +107,13 @@ Replace("{{start_date}}", startDate).
 Replace("{{end_time}}", endTime).
 Replace("{{end_date}}", endDate).
 Replace("{{duration}}", duration).
-Replace("{{items_per_hour}}", itemsPerHour)]</InArgument>
+Replace("{{items_per_hour}}", itemsPerHour).
+Replace("{{new_success_count}}", newSuccessCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)).
+Replace("{{new_failed_count}}", newFailedCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)).
+Replace("{{new_total_count}}", newTotalCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)).
+Replace("{{new_success_pct}}", newSuccessPct.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).
+Replace("{{new_failed_pct}}", newFailedPct.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).
+Replace("{{new_empty_pct}}", If(newTotalCount = 0, "100", "0"))]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="878,54" sap2010:WorkflowViewState.IdRef="CommentOut_1">
