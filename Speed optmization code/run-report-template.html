@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  RUN REPORT EMAIL TEMPLATE
+  Your sending system replaces each {{placeholder}} before the email goes out.
+
+  {{run_name}}           Sample 1
+  {{success_count}}      64,420        formatted with commas
+  {{failed_count}}       320
+  {{total_count}}        64,740
+  {{success_pct}}        99.5          number only, no % sign (also sets the green bar width)
+  {{failed_pct}}         0.5           number only, no % sign (also sets the red bar width)
+  {{start_time}}         8:00 AM
+  {{start_date}}         Sun, 25 Oct 2026
+  {{end_time}}           9:23 AM
+  {{end_date}}           Mon, 26 Oct 2026
+  {{duration}}           25 h 23 m
+  {{items_per_hour}}     2,550
+  {{report_url}}         link for "View full report"
+  {{failed_items_url}}   link for "Review ... failed items"
+  {{notifications_url}}  link for "Manage notifications"
+  {{robot_start_url}}    public link to robot-start.png (shown above the start time)
+  {{robot_end_url}}      public link to robot-end.png (shown above the end time)
+
+  success_pct + failed_pct should add up to 100.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{run_name}} run report</title>
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>table,td,div,p,a,span{font-family:Segoe UI,Arial,sans-serif !important;}</style>
+<![endif]-->
+<style>
+  body { margin:0 !important; padding:0 !important; width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+  table, td { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+  a { text-decoration:none; }
+  .num { font-variant-numeric:tabular-nums; }
+  a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
+
+  /* Phones: stack the two result boxes and tighten the gutters */
+  @media screen and (max-width:620px) {
+    .container { width:100% !important; }
+    .px { padding-left:20px !important; padding-right:20px !important; }
+    .stack { display:block !important; width:100% !important; }
+    .gap { display:none !important; }
+    .stack-pad { padding-top:12px !important; }
+    .big { font-size:46px !important; line-height:50px !important; }
+    .btn-table { width:100% !important; }
+    .btn-cell { display:block !important; width:100% !important; padding:0 0 10px 0 !important; }
+    .btn-cell a { display:block !important; text-align:center !important; }
+  }
+
+  /* Dark mode (Apple Mail, iOS Mail, Outlook for Mac) */
+  @media (prefers-color-scheme: dark) {
+    .bg-page { background-color:#101513 !important; }
+    .card { background-color:#18201C !important; border-color:#2A3530 !important; }
+    .ink { color:#ECF1EE !important; }
+    .muted { color:#9DAAA3 !important; }
+    .hair { border-color:#2A3530 !important; }
+    .ok-box { background-color:#12301F !important; border-color:#1F5236 !important; }
+    .ok-ink { color:#5FD08E !important; }
+    .bad-box { background-color:#3A1716 !important; border-color:#62282A !important; }
+    .bad-ink { color:#FF8A82 !important; }
+    .track { background-color:#2A3530 !important; }
+    .line { background-color:#5A6A62 !important; }
+    .dot { background-color:#18201C !important; border-color:#ECF1EE !important; }
+    .pill { background-color:#24302A !important; color:#ECF1EE !important; }
+    .btn-dark { background-color:#ECF1EE !important; color:#101513 !important; border-color:#ECF1EE !important; }
+    .btn-red { background-color:transparent !important; color:#FF8A82 !important; border-color:#FF8A82 !important; }
+  }
+</style>
+</head>
+<body class="bg-page" style="margin:0; padding:0; background-color:#EEF2F0;">
+
+<!-- Inbox preview text (hidden in the email body) -->
+<div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all;">
+  {{run_name}} finished: {{success_count}} succeeded, {{failed_count}} failed in {{duration}}.
+  &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-page" style="background-color:#EEF2F0;">
+  <tr>
+    <td align="center" style="padding:32px 12px;">
+
+      <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; border-collapse:separate;">
+
+        <!-- Eyebrow above the card -->
+        <tr>
+          <td class="px" style="padding:0 32px 14px 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:16px; letter-spacing:1.2px; text-transform:uppercase; font-weight:600;">
+            <span class="muted" style="color:#66746C;">Run report</span>
+          </td>
+        </tr>
+
+        <!-- Card -->
+        <tr>
+          <td class="card" style="background-color:#FFFFFF; border:1px solid #DDE4E0; border-radius:16px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+              <!-- Title + status -->
+              <tr>
+                <td class="px" style="padding:32px 32px 6px 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                  <h1 class="ink" style="margin:0; font-size:28px; line-height:34px; font-weight:700; color:#16201B; letter-spacing:-0.3px;">{{run_name}} has finished</h1>
+                </td>
+              </tr>
+              <tr>
+                <td class="px" style="padding:0 32px 24px 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:22px;">
+             
+                </td>
+              </tr>
+
+              <!-- Result boxes: success (wider) and failed, as in the sketch -->
+              <tr>
+                <td class="px" style="padding:0 32px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td class="stack" width="320" valign="top" style="width:320px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                          <tr>
+                            <td class="ok-box" style="background-color:#EAF7EF; border:1px solid #BFE5CE; border-radius:12px; padding:20px 22px 22px 22px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                              <p class="ok-ink" style="margin:0 0 10px 0; font-size:13px; line-height:18px; font-weight:600; color:#157A43; letter-spacing:0.4px; text-transform:uppercase;">&#10003;&nbsp; Success</p>
+                              <p class="ok-ink big num" style="margin:0; font-size:52px; line-height:56px; font-weight:700; color:#157A43; letter-spacing:-1px; font-variant-numeric:tabular-nums;">{{success_count}}</p>
+                              <p class="ok-ink" style="margin:8px 0 0 0; font-size:14px; line-height:20px; color:#2A7F4F;">{{success_pct}}% of {{total_count}} items</p>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="gap" width="16" style="width:16px; font-size:0; line-height:0;">&nbsp;</td>
+                      <td class="stack stack-pad" width="200" valign="top" style="width:200px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                          <tr>
+                            <td class="bad-box" style="background-color:#FDEEED; border:1px solid #F4C6C3; border-radius:12px; padding:20px 22px 22px 22px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                              <p class="bad-ink" style="margin:0 0 10px 0; font-size:13px; line-height:18px; font-weight:600; color:#C2342D; letter-spacing:0.4px; text-transform:uppercase;">&#10005;&nbsp; Failed</p>
+                              <p class="bad-ink big num" style="margin:0; font-size:52px; line-height:56px; font-weight:700; color:#C2342D; letter-spacing:-1px; font-variant-numeric:tabular-nums;">{{failed_count}}</p>
+                              <p class="bad-ink" style="margin:8px 0 0 0; font-size:14px; line-height:20px; color:#B04640;">{{failed_pct}}% of {{total_count}} items</p>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Success-rate bar: the green and red widths come from {{success_pct}} and {{failed_pct}}, so the bar redraws for every run -->
+              <tr>
+                <td class="px" style="padding:22px 32px 0 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td class="muted" style="font-size:13px; line-height:18px; color:#56645C; padding-bottom:8px;">Success rate</td>
+                      <td class="ink num" align="right" style="font-size:13px; line-height:18px; color:#16201B; font-weight:600; padding-bottom:8px; font-variant-numeric:tabular-nums;">{{success_pct}}%</td>
+                    </tr>
+                  </table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background-color:#E6ECE9; border-radius:5px; border-collapse:separate;">
+                    <tr>
+                      <td width="{{success_pct}}%" height="10" style="width:{{success_pct}}%; height:10px; background-color:#1F9D57; border-radius:5px 0 0 5px; font-size:0; line-height:0;">&nbsp;</td>
+                      <td width="{{failed_pct}}%" height="10" style="width:{{failed_pct}}%; height:10px; background-color:#D94A41; border-radius:0 5px 5px 0; font-size:0; line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Divider -->
+              <tr>
+                <td class="px" style="padding:28px 32px 0 32px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="hair" style="border-top:1px solid #E3E9E6; font-size:0; line-height:0;">&nbsp;</td></tr></table>
+                </td>
+              </tr>
+
+              <!-- Run window timeline -->
+              <tr>
+                <td class="px" style="padding:24px 32px 0 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                  <!-- Robots: full of energy at the start, worn out at the end -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    
+                    <tr>
+                      <td class="muted" style="font-size:12px; line-height:16px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#66746C; padding-bottom:14px;">Start time</td>
+                      <td class="muted" align="right" style="font-size:12px; line-height:16px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#66746C; padding-bottom:14px;">End time</td>
+                    </tr>
+                  </table>
+
+                  <!-- dot — line — duration — line — dot -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="14" valign="middle" style="width:14px;">
+                        <div class="dot" style="width:8px; height:8px; border:3px solid #16201B; border-radius:50%; background-color:#FFFFFF; font-size:0; line-height:0;">&nbsp;</div>
+                      </td>
+                      <td valign="middle" style="padding:0 6px;">
+                        <div class="line" style="height:2px; background-color:#9AA8A0; font-size:0; line-height:0;">&nbsp;</div>
+                      </td>
+                      <td width="112" align="center" valign="middle" style="width:112px;">
+                        <span class="pill num" style="display:inline-block; padding:5px 12px; border-radius:999px; background-color:#EEF2F0; color:#16201B; font-size:13px; line-height:18px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;">{{duration}}</span>
+                      </td>
+                      <td valign="middle" style="padding:0 6px;">
+                        <div class="line" style="height:2px; background-color:#9AA8A0; font-size:0; line-height:0;">&nbsp;</div>
+                      </td>
+                      <td width="14" valign="middle" style="width:14px;">
+                        <div class="dot" style="width:8px; height:8px; border:3px solid #16201B; border-radius:50%; background-color:#FFFFFF; font-size:0; line-height:0;">&nbsp;</div>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td valign="top" style="padding-top:14px;">
+                        <p class="ink num" style="margin:0; font-size:20px; line-height:26px; font-weight:700; color:#16201B; font-variant-numeric:tabular-nums;">{{start_time}}</p>
+                        <p class="muted" style="margin:2px 0 0 0; font-size:14px; line-height:20px; color:#56645C;">{{start_date}}</p>
+                      </td>
+                      <td valign="top" align="right" style="padding-top:14px;">
+                        <p class="ink num" style="margin:0; font-size:20px; line-height:26px; font-weight:700; color:#16201B; font-variant-numeric:tabular-nums;">{{end_time}}</p>
+                        <p class="muted" style="margin:2px 0 0 0; font-size:14px; line-height:20px; color:#56645C;">{{end_date}}</p>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <p class="muted" style="margin:18px 0 0 0; font-size:14px; line-height:20px; color:#56645C;">Averaged about <span class="ink num" style="color:#16201B; font-weight:600;">{{items_per_hour}} items an hour</span> across the run.</p>
+                </td>
+              </tr>
+
+              <!-- Buttons -->
+              <tr>
+                <td class="px" style="padding:28px 32px 32px 32px; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                  <table role="presentation" class="btn-table" cellpadding="0" cellspacing="0" border="0">
+                    
+                  </table>
+                </td>
+              </tr>
+
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        
+
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+
+    </td>
+  </tr>
+</table>
+</body>
+</html>
+
+
